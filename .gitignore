@@ -6,3 +6,5 @@ data/*.mp4
 runs/
 .ipynb_checkpoints/
 .env
+bus.jpg
+*/outputs/*.mp4
