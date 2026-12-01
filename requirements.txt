@@ -4,3 +4,5 @@
 opencv-python==5.1.0.95   # cv2: görüntü işleme, SIFT/ORB/FAST, video
 numpy==2.5.5              # sayı tabloları, convolution ve CNN örnekleri
 matplotlib==3.11.2        # kernel grafikleri (02_gaussian_blur/kernel_cizim.py)
+ultralytics==8.4.224      # YOLO (09_yolo_insan_tespiti), torch'u da kurar
+torch==2.15.0             # ultralytics'in bağımlılığı (şu an CPU sürümü)
