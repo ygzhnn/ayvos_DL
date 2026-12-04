@@ -30,27 +30,23 @@ writer = cv2.VideoWriter(
     (width, height),
 )
 
-MIN_FRAMES = 15    # bundan kısa süren ID'ler titreşim sayılır (0.5 sn)
-id_frames = Counter()   # ID -> kaç karede göründü
-counts = []        # her karedeki kutu sayısı
+MIN_FRAMES = 15
+id_frames = Counter()
+counts = []
 
 while True:
     ok, frame = cap.read()
     if not ok:
         break
 
-    # 1) İzleme: her kişiye bir ID (persist: kareler arası hatırla)
     result = model.track(frame, persist=True, classes=[0], tracker="bytetrack.yaml", verbose=False)[0]
 
-    # 2) Kare başına sayım (bbox sayısı)
     counts.append(len(result.boxes))
 
-    # 3) Tekil kişi: ID başına görüldüğü kare sayısı
     if result.boxes.id is not None:
         id_frames.update(result.boxes.id.int().tolist())
     total_people = sum(1 for n in id_frames.values() if n >= MIN_FRAMES)
 
-    # 4) Çiz ve kaydet
     drawn = result.plot()
     cv2.putText(drawn, f"simdi: {len(result.boxes)}  toplam kisi: {total_people}",
                 (40, 100), cv2.FONT_HERSHEY_SIMPLEX, 2.5, (0, 255, 0), 6)
