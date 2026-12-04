@@ -1,0 +1,105 @@
+{
+  "1": {
+    "ilk_gorulme_sn": 0.0,
+    "son_gorulme_sn": 6.07,
+    "toplam_sn": 6.11,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "ayakta": 2.64,
+      "belirsiz": 2.64,
+      "yuruyor": 0.37
+    }
+  },
+  "2": {
+    "ilk_gorulme_sn": 0.0,
+    "son_gorulme_sn": 7.21,
+    "toplam_sn": 7.24,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "ayakta": 6.77
+    }
+  },
+  "3": {
+    "ilk_gorulme_sn": 0.0,
+    "son_gorulme_sn": 7.21,
+    "toplam_sn": 7.24,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 6.77
+    }
+  },
+  "4": {
+    "ilk_gorulme_sn": 0.0,
+    "son_gorulme_sn": 2.54,
+    "toplam_sn": 2.57,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 2.1
+    }
+  },
+  "5": {
+    "ilk_gorulme_sn": 0.13,
+    "son_gorulme_sn": 3.04,
+    "toplam_sn": 2.94,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 2.47
+    }
+  },
+  "7": {
+    "ilk_gorulme_sn": 2.47,
+    "son_gorulme_sn": 3.3,
+    "toplam_sn": 0.87,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "ayakta": 0.4
+    }
+  },
+  "8": {
+    "ilk_gorulme_sn": 3.47,
+    "son_gorulme_sn": 3.97,
+    "toplam_sn": 0.53,
+    "pozlar": {
+      "bilinmiyor": 0.43,
+      "ayakta": 0.1
+    }
+  },
+  "9": {
+    "ilk_gorulme_sn": 3.87,
+    "son_gorulme_sn": 4.57,
+    "toplam_sn": 0.73,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 0.17,
+      "ayakta": 0.03,
+      "belirsiz": 0.07
+    }
+  },
+  "14": {
+    "ilk_gorulme_sn": 4.17,
+    "son_gorulme_sn": 7.21,
+    "toplam_sn": 3.07,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "ayakta": 2.6
+    }
+  },
+  "22": {
+    "ilk_gorulme_sn": 5.57,
+    "son_gorulme_sn": 7.21,
+    "toplam_sn": 1.67,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 1.2
+    }
+  },
+  "23": {
+    "ilk_gorulme_sn": 5.91,
+    "son_gorulme_sn": 7.21,
+    "toplam_sn": 1.33,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 0.87
+    }
+  }
+}
