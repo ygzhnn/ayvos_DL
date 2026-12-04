@@ -18,16 +18,13 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 
 model = YOLO("yolov8n-pose.pt")
 
-# 1) Üç nokta arasındaki açı
 def angle(a, b, c):
-    """b noktasındaki açı (derece)."""
     v1 = a - b
     v2 = c - b
     cos = np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2) + 1e-6)
     return float(np.degrees(np.arccos(np.clip(cos, -1, 1))))
 
-# 2) Diz açısına göre oturma / ayakta
-LEGS = [(11, 13, 15), (12, 14, 16)]   # kalça, diz, ayak bileği
+LEGS = [(11, 13, 15), (12, 14, 16)]
 MIN_CONF = 0.5
 SIT_ANGLE = 130
 
@@ -42,9 +39,8 @@ def knee_posture(points, conf):
         return "belirsiz"
     return "oturuyor" if np.mean(angles) < SIT_ANGLE else "ayakta"
 
-# 3) Yürüme: ID takibi ile kalçanın yer değiştirmesi
-WINDOW = 15          # 0.5 sn
-WALK_RATIO = 0.12    # boyun %12'sinden fazla yer değiştirdiyse yürüyor
+WINDOW = 15
+WALK_RATIO = 0.12
 history = defaultdict(lambda: deque(maxlen=WINDOW))
 
 
@@ -52,12 +48,11 @@ def is_walking(track_id, points, conf, box_height):
     if min(conf[11], conf[12]) < MIN_CONF:
         return False
     track = history[track_id]
-    track.append((points[11] + points[12]) / 2)   # kalça ortası
+    track.append((points[11] + points[12]) / 2)
     if len(track) < WINDOW:
         return False
     return np.linalg.norm(track[-1] - track[0]) / box_height > WALK_RATIO
 
-# 4) Videoda dene ve kaydet
 SHOW = True
 cap = cv2.VideoCapture(str(VIDEO_PATH))
 fps = cap.get(cv2.CAP_PROP_FPS)

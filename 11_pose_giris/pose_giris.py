@@ -14,10 +14,8 @@ INPUT_PATH = ROOT_DIR / "data" / "test.jpg"
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-# 1) Pose modelini yükle
 model = YOLO("yolov8n-pose.pt")
 
-# 2) Resimde tespit, keypoint'leri oku
 result = model(str(INPUT_PATH))[0]
 
 print(result.keypoints.xy.shape)
@@ -27,16 +25,13 @@ NAMES = ["burun", "sol goz", "sag goz", "sol kulak", "sag kulak",
          "sol bilek", "sag bilek", "sol kalca", "sag kalca",
          "sol diz", "sag diz", "sol ayak bilegi", "sag ayak bilegi"]
 
-# ilk kişinin noktaları
 for name, point, conf in zip(NAMES, result.keypoints.xy[0], result.keypoints.conf[0]):
     x, y = point.tolist()
     print(f"{name:16} ({x:.0f}, {y:.0f})  güven: {float(conf):.2f}")
 
-# 3) İskeleti çiz ve kaydet
 cv2.imwrite(str(OUTPUT_DIR / "pose.jpg"), result.plot())
 
 
-# 4) Videoda dene
 VIDEO_PATH = ROOT_DIR / "data" / "15082604_2560_1440_30fps.mp4"
 cap = cv2.VideoCapture(str(VIDEO_PATH))
 
