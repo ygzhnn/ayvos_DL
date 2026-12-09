@@ -1,0 +1,83 @@
+{
+  "1": {
+    "toplam_sn": 6.11,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "ayakta": 2.64,
+      "belirsiz": 2.64,
+      "yuruyor": 0.37
+    }
+  },
+  "2": {
+    "toplam_sn": 7.24,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "ayakta": 6.77
+    }
+  },
+  "3": {
+    "toplam_sn": 7.24,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 6.77
+    }
+  },
+  "4": {
+    "toplam_sn": 2.57,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 2.1
+    }
+  },
+  "5": {
+    "toplam_sn": 2.94,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 2.47
+    }
+  },
+  "7": {
+    "toplam_sn": 0.87,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "ayakta": 0.4
+    }
+  },
+  "8": {
+    "toplam_sn": 0.53,
+    "pozlar": {
+      "bilinmiyor": 0.43,
+      "ayakta": 0.1
+    }
+  },
+  "9": {
+    "toplam_sn": 0.73,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 0.17,
+      "ayakta": 0.03,
+      "belirsiz": 0.07
+    }
+  },
+  "14": {
+    "toplam_sn": 3.07,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "ayakta": 2.6
+    }
+  },
+  "22": {
+    "toplam_sn": 1.67,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 1.2
+    }
+  },
+  "23": {
+    "toplam_sn": 1.33,
+    "pozlar": {
+      "bilinmiyor": 0.47,
+      "yuruyor": 0.87
+    }
+  }
+}
