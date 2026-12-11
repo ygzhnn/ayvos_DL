@@ -6,6 +6,8 @@ Pozisyon süresi ve loglama: her kişi hangi pozda ne kadar kaldı (CSV / JSON)
 """
 import csv
 import json
+import logging
+import sys
 from collections import defaultdict, deque
 from pathlib import Path
 
@@ -17,6 +19,16 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 VIDEO_PATH = ROOT_DIR / "data" / "15082604_2560_1440_30fps.mp4"
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_DIR.mkdir(exist_ok=True)
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler(OUTPUT_DIR / "calisma.log", encoding="utf-8"),
+    ],
+)
+logger = logging.getLogger(__name__)
 
 model = YOLO("yolov8n-pose.pt")
 
@@ -71,7 +83,11 @@ def get_label(track_id, box, points, conf):
 
 
 cap = cv2.VideoCapture(str(VIDEO_PATH))
+if not cap.isOpened():
+    logger.error("video açılamadı: %s", VIDEO_PATH)
+    sys.exit(1)
 fps = cap.get(cv2.CAP_PROP_FPS)
+logger.info("video açıldı: %s (%.1f fps)", VIDEO_PATH.name, fps)
 
 frames_per_pose = defaultdict(lambda: defaultdict(int))
 first_frame = {}
@@ -128,7 +144,8 @@ with open(OUTPUT_DIR / "poz_sureleri.csv", "w", newline="", encoding="utf-8") as
 with open(OUTPUT_DIR / "poz_sureleri.json", "w", encoding="utf-8") as f:
     json.dump(log, f, ensure_ascii=False, indent=2)
 
-print(f"video: {frame_no} kare, {fps:.1f} fps, {frame_no / fps:.1f} sn")
-print(f"loglanan kişi: {len(log)} (tüm ID: {len(frames_per_pose)})")
+logger.info("video: %d kare, %.1f fps, %.1f sn", frame_no, fps, frame_no / fps)
+logger.info("loglanan kişi: %d (tüm ID: %d)", len(log), len(frames_per_pose))
+logger.info("çıktılar: %s", OUTPUT_DIR / "poz_sureleri.csv")
 for track_id, info in list(log.items())[:5]:
-    print(track_id, info["toplam_sn"], info["pozlar"])
+    logger.info("kişi %s: %s sn, %s", track_id, info["toplam_sn"], info["pozlar"])

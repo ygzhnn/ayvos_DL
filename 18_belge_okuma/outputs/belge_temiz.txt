@@ -1,0 +1,13 @@
+BAŞVURU FORMU
+Ad Soyad: Ayşe Yılmaz
+TC Kimlik No: 12345678901
+Doğum Tarihi: 14.03.1998
+Telefon: 0532 456 78 90
+E-posta: ayse.yilmazGDornek.com
+Adres: Çiçek Sokak No: 7 Üsküdar / İstanbul
+Başvuru Tarihi: 09.12.2026
+Pozisyon: Görüntü İşleme Stajyeri
+Açıklama: Öğrenim süresince bilgisayarlı görü
+ve derin öğrenme üzerine çalıştım. Şirketinizde
+staj yapmak istiyorum.
+İmza: Ayşe Yılmaz

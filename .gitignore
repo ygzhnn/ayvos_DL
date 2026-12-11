@@ -8,3 +8,7 @@ runs/
 .env
 bus.jpg
 */outputs/*.mp4
+
+# OCR dil dosyaları (tur.traineddata ~18 MB, tesseract-ocr/tessdata deposundan indirilir)
+tessdata/
+*/outputs/*.log
