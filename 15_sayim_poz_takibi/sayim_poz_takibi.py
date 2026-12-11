@@ -1,11 +1,5 @@
 """
-Gerçek zamanlı kişi sayımı + poz takibi, FPS ölçümü
-
-Çalıştırma (proje kökünden):
-    python 15_sayim_poz_takibi/sayim_poz_takibi.py
     python 15_sayim_poz_takibi/sayim_poz_takibi.py --limb=6 --radius=8
-    python 15_sayim_poz_takibi/sayim_poz_takibi.py --no-show --no-save
-    python 15_sayim_poz_takibi/sayim_poz_takibi.py --imgsz=1280
 """
 import csv
 import json
@@ -38,8 +32,7 @@ SHOW = "--no-show" not in sys.argv
 SAVE = "--no-save" not in sys.argv
 IMGSZ = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--imgsz=")), 640)
 
-# iskelet çizimi: çubuk kalınlığı ve nokta yarıçapı (piksel)
-# ultralytics çubuğu line_width / 2 kalınlıkta çiziyor, plot() içinde 2 ile çarpıyoruz
+# ultralytics çubuğu line_width / 2 kalınlıkta çiziyor
 LIMB_WIDTH = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--limb=")), 3)
 KPT_RADIUS = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--radius=")), 5)
 

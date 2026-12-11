@@ -50,7 +50,6 @@ for name in IMAGES:
         sys.exit(1)
     rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 
-    # belge Türkçe, o yüzden tur modeli
     text = pytesseract.image_to_string(rgb, lang="tur")
     (OUTPUT_DIR / f"{Path(name).stem}.txt").write_text(text, encoding="utf-8")
 
