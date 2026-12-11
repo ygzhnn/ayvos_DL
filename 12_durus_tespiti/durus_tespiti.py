@@ -3,7 +3,9 @@ Pose ile duruş tespiti: oturma / ayakta / yürüme
 
 Çalıştırma (proje kökünden):
     python 12_durus_tespiti/durus_tespiti.py
+    python 12_durus_tespiti/durus_tespiti.py --limb=6 --radius=8
 """
+import sys
 from pathlib import Path
 
 import cv2
@@ -15,6 +17,11 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 VIDEO_PATH = ROOT_DIR / "data" / "15082604_2560_1440_30fps.mp4"
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_DIR.mkdir(exist_ok=True)
+
+# iskelet çizimi: çubuk kalınlığı ve nokta yarıçapı (piksel)
+# ultralytics çubuğu line_width / 2 kalınlıkta çiziyor, plot() içinde 2 ile çarpıyoruz
+LIMB_WIDTH = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--limb=")), 3)
+KPT_RADIUS = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--radius=")), 5)
 
 model = YOLO("yolov8n-pose.pt")
 
@@ -66,7 +73,7 @@ while True:
         break
 
     result = model.track(frame, persist=True, tracker="bytetrack.yaml", verbose=False)[0]
-    drawn = result.plot(boxes=False)
+    drawn = result.plot(boxes=False, line_width=LIMB_WIDTH * 2, kpt_radius=KPT_RADIUS)
 
     if result.boxes.id is not None:
         ids = result.boxes.id.int().tolist()

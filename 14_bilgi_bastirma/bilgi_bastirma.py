@@ -3,6 +3,7 @@ Video üzerine bilgi bastırma: her kişinin üstünde pozu ve o pozda geçirdi�
 
 Çalıştırma (proje kökünden):
     python 14_bilgi_bastirma/bilgi_bastirma.py
+    python 14_bilgi_bastirma/bilgi_bastirma.py --limb=6 --radius=8
     python 14_bilgi_bastirma/bilgi_bastirma.py --no-show
 """
 import sys
@@ -19,6 +20,11 @@ OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 SHOW = "--no-show" not in sys.argv
+
+# iskelet çizimi: çubuk kalınlığı ve nokta yarıçapı (piksel)
+# ultralytics çubuğu line_width / 2 kalınlıkta çiziyor, plot() içinde 2 ile çarpıyoruz
+LIMB_WIDTH = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--limb=")), 3)
+KPT_RADIUS = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--radius=")), 5)
 
 LEGS = [(11, 13, 15), (12, 14, 16)]
 MIN_CONF = 0.5
@@ -102,7 +108,7 @@ while True:
         break
 
     result = model.track(frame, persist=True, tracker="bytetrack.yaml", verbose=False)[0]
-    drawn = result.plot(boxes=False)
+    drawn = result.plot(boxes=False, line_width=LIMB_WIDTH * 2, kpt_radius=KPT_RADIUS)
 
     if result.boxes.id is not None:
         ids = result.boxes.id.int().tolist()

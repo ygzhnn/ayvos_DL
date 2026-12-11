@@ -1,0 +1,62 @@
+{
+  "dosya": "belge_foto.jpg",
+  "dil": "tur",
+  "temizleme": true,
+  "egim_derece": -4.0,
+  "ortalama_guven": 90.8,
+  "satirlar": [
+    {
+      "metin": "BAŞVURU FORMU",
+      "guven": 90.5
+    },
+    {
+      "metin": "Ad Soyad: Ayşe Yılmaz",
+      "guven": 91.0
+    },
+    {
+      "metin": "TC Kimlik No: 12345678901",
+      "guven": 93.5
+    },
+    {
+      "metin": "Doğum Tarihi: 14.03.1998",
+      "guven": 91.0
+    },
+    {
+      "metin": "Telefon: 0532 456 78 90",
+      "guven": 94.8
+    },
+    {
+      "metin": "E-posta: ayse.yilmaz(Dornek.com",
+      "guven": 81.0
+    },
+    {
+      "metin": "Adres: Çiçek Sokak No: 7 Üsküdar / İstanbul",
+      "guven": 91.4
+    },
+    {
+      "metin": "Başvuru Tarihi: 09.12.2026",
+      "guven": 91.3
+    },
+    {
+      "metin": "Pozisyon: Görüntü İşleme Stajyeri",
+      "guven": 90.8
+    },
+    {
+      "metin": "Açıklama: Öğrenim süresince bilgisayarlı görü",
+      "guven": 91.4
+    },
+    {
+      "metin": "ve derin öğrenme üzerine çalıştım. Şirketinizde",
+      "guven": 90.2
+    },
+    {
+      "metin": "staj yapmak istiyorum.",
+      "guven": 91.0
+    },
+    {
+      "metin": "İmza: Ayşe Yılmaz",
+      "guven": 92.0
+    }
+  ],
+  "metin": "BAŞVURU FORMU\nAd Soyad: Ayşe Yılmaz\nTC Kimlik No: 12345678901\nDoğum Tarihi: 14.03.1998\nTelefon: 0532 456 78 90\nE-posta: ayse.yilmaz(Dornek.com\nAdres: Çiçek Sokak No: 7 Üsküdar / İstanbul\nBaşvuru Tarihi: 09.12.2026\nPozisyon: Görüntü İşleme Stajyeri\nAçıklama: Öğrenim süresince bilgisayarlı görü\nve derin öğrenme üzerine çalıştım. Şirketinizde\nstaj yapmak istiyorum.\nİmza: Ayşe Yılmaz"
+}

@@ -3,11 +3,13 @@ Gerçek zamanlı kişi sayımı + poz takibi, FPS ölçümü
 
 Çalıştırma (proje kökünden):
     python 15_sayim_poz_takibi/sayim_poz_takibi.py
+    python 15_sayim_poz_takibi/sayim_poz_takibi.py --limb=6 --radius=8
     python 15_sayim_poz_takibi/sayim_poz_takibi.py --no-show --no-save
     python 15_sayim_poz_takibi/sayim_poz_takibi.py --imgsz=1280
 """
 import csv
 import json
+import logging
 import sys
 import time
 from collections import Counter, defaultdict, deque
@@ -22,9 +24,24 @@ VIDEO_PATH = ROOT_DIR / "data" / "15082604_2560_1440_30fps.mp4"
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler(OUTPUT_DIR / "calisma.log", encoding="utf-8"),
+    ],
+)
+logger = logging.getLogger(__name__)
+
 SHOW = "--no-show" not in sys.argv
 SAVE = "--no-save" not in sys.argv
 IMGSZ = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--imgsz=")), 640)
+
+# iskelet çizimi: çubuk kalınlığı ve nokta yarıçapı (piksel)
+# ultralytics çubuğu line_width / 2 kalınlıkta çiziyor, plot() içinde 2 ile çarpıyoruz
+LIMB_WIDTH = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--limb=")), 3)
+KPT_RADIUS = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--radius=")), 5)
 
 LEGS = [(11, 13, 15), (12, 14, 16)]
 MIN_CONF = 0.5
@@ -147,7 +164,7 @@ while True:
 
     result = model.track(frame, persist=True, tracker="bytetrack.yaml", imgsz=IMGSZ, verbose=False)[0]
     model_times.append(sum(result.speed.values()) / 1000)
-    drawn = result.plot(boxes=False) if SHOW or SAVE else frame
+    drawn = result.plot(boxes=False, line_width=LIMB_WIDTH * 2, kpt_radius=KPT_RADIUS) if SHOW or SAVE else frame
     in_frame = Counter()
 
     if result.boxes.id is not None:
@@ -198,7 +215,8 @@ if writer:
 cv2.destroyAllWindows()
 
 if not counts:
-    sys.exit(f"video okunamadı: {VIDEO_PATH}")
+    logger.error("video okunamadı: %s", VIDEO_PATH)
+    sys.exit(1)
 
 save_logs(frames_per_pose, fps)
 
@@ -206,7 +224,8 @@ save_logs(frames_per_pose, fps)
 steady_loop = loop_times[1:] or loop_times
 steady_model = model_times[1:] or model_times
 
-print(f"{len(counts)} kare, imgsz={IMGSZ}, ekran={SHOW}, kayıt={SAVE}")
-print(f"model FPS: {len(steady_model) / sum(steady_model):.1f}   "
-      f"uçtan uca FPS: {len(steady_loop) / sum(steady_loop):.1f}   video FPS: {fps:.1f}")
-print(f"karede en çok {max(counts)}, ortalama {sum(counts) / len(counts):.1f} kişi, tekil kişi (tahmin): {unique}")
+logger.info("%d kare, imgsz=%d, ekran=%s, kayıt=%s", len(counts), IMGSZ, SHOW, SAVE)
+logger.info("model FPS: %.1f   uçtan uca FPS: %.1f   video FPS: %.1f",
+            len(steady_model) / sum(steady_model), len(steady_loop) / sum(steady_loop), fps)
+logger.info("karede en çok %d, ortalama %.1f kişi, tekil kişi (tahmin): %d",
+            max(counts), sum(counts) / len(counts), unique)
