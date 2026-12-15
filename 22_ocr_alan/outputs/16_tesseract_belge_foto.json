@@ -1,0 +1,22 @@
+{
+  "ad_soyad": {
+    "deger": "Ayşe Yılmaz",
+    "durum": "gecerli"
+  },
+  "tc": {
+    "deger": "12345678901",
+    "durum": "gecersiz"
+  },
+  "dogum_tarihi": {
+    "deger": "14.03.1998",
+    "durum": "gecerli"
+  },
+  "basvuru_tarihi": {
+    "deger": null,
+    "durum": "eksik"
+  },
+  "e_posta": {
+    "deger": "ayse.yılmaı©urnsk.cem",
+    "durum": "gecersiz"
+  }
+}
