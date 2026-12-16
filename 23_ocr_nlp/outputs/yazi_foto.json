@@ -1,0 +1,24 @@
+{
+  "kurumlar": [
+    "KADIKÖY KAYMAKAMLIĞI",
+    "İlçe Milli Eğitim Müdürlüğü",
+    "Marmara Üniversitesi",
+    "Örnek Yazılım A.Ş.",
+    "Kadıköy Devlet Hastanesi",
+    "Sosyal Güvenlik Kurumu"
+  ],
+  "adresler": [
+    {
+      "adres": "Barbaros Bulvarı No: 145 Beşiktaş / İstanbul",
+      "ilce": "Beşiktaş",
+      "il": "İstanbul",
+      "il_gecerli": true
+    },
+    {
+      "adres": "Çiçek Sokak No: 7 Üsküdar / İstanbul",
+      "ilce": "Üsküdar",
+      "il": "İstanbul",
+      "il_gecerli": true
+    }
+  ]
+}

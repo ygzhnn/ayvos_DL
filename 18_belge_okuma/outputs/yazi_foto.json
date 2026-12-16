@@ -1,0 +1,74 @@
+{
+  "dosya": "yazi_foto.jpg",
+  "dil": "tur",
+  "temizleme": true,
+  "egim_derece": -3.0,
+  "ortalama_guven": 87.9,
+  "satirlar": [
+    {
+      "metin": "T.C.",
+      "guven": 87.0
+    },
+    {
+      "metin": "KADIKÖY KAYMAKAMLIĞI",
+      "guven": 91.0
+    },
+    {
+      "metin": "İlçe Milli Eğitim Müdürlüğü",
+      "guven": 79.2
+    },
+    {
+      "metin": "Sayı: 2026/4512 Tarih: 03.12.2026",
+      "guven": 91.5
+    },
+    {
+      "metin": "Konu: Staj Başvurusu",
+      "guven": 91.3
+    },
+    {
+      "metin": "Marmara Üniversitesi Bilgisayar Mühendisliği öğrencisi Ayşe",
+      "guven": 91.8
+    },
+    {
+      "metin": "Yılmaz. 05.01.2027 tarihinde Örnek Yazılım A.Ş. bünyesinde",
+      "guven": 91.6
+    },
+    {
+      "metin": "zorunlu stajına başlayacaktır. Şirketin adresi Barbaros",
+      "guven": 91.3
+    },
+    {
+      "metin": "Bulvarı No: 145 Beşiktaş / İstanbul olarak bildirilmiştir.",
+      "guven": 90.1
+    },
+    {
+      "metin": "Öğrencinin ikamet adresi Çiçek Sokak No: 7 Üsküdar / İstanbul",
+      "guven": 91.7
+    },
+    {
+      "metin": "olup sağlık işlemleri Kadıköy Devlet Hastanesi tarafından",
+      "guven": 91.6
+    },
+    {
+      "metin": "yürütülecektir. Staj sigortası Sosyal Güvenlik Kurumu",
+      "guven": 89.5
+    },
+    {
+      "metin": "üzerinden yapılacaktır.",
+      "guven": 57.0
+    },
+    {
+      "metin": "Bilgilerinize rica ederim.",
+      "guven": 92.0
+    },
+    {
+      "metin": "Mehmet Demir",
+      "guven": 90.0
+    },
+    {
+      "metin": "Şube Müdürü",
+      "guven": 90.5
+    }
+  ],
+  "metin": "T.C.\nKADIKÖY KAYMAKAMLIĞI\nİlçe Milli Eğitim Müdürlüğü\nSayı: 2026/4512 Tarih: 03.12.2026\nKonu: Staj Başvurusu\nMarmara Üniversitesi Bilgisayar Mühendisliği öğrencisi Ayşe\nYılmaz. 05.01.2027 tarihinde Örnek Yazılım A.Ş. bünyesinde\nzorunlu stajına başlayacaktır. Şirketin adresi Barbaros\nBulvarı No: 145 Beşiktaş / İstanbul olarak bildirilmiştir.\nÖğrencinin ikamet adresi Çiçek Sokak No: 7 Üsküdar / İstanbul\nolup sağlık işlemleri Kadıköy Devlet Hastanesi tarafından\nyürütülecektir. Staj sigortası Sosyal Güvenlik Kurumu\nüzerinden yapılacaktır.\nBilgilerinize rica ederim.\nMehmet Demir\nŞube Müdürü"
+}
