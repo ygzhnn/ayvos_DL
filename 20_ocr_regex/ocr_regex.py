@@ -2,8 +2,7 @@
 OCR sonuçlarını regex ile temizleme: fazla boşluk, boş satır, bozuk tarih ve e-postadaki @ hataları.
 Önceki görevlerin OCR çıktılarını okur, temizler, doğruluğun ne kadar arttığını gösterir.
 
-Çalıştırma (proje kökünden, önce 16, 17 ve 18 çalıştırılmış olmalı):
-    python 20_ocr_regex/ocr_regex.py
+
 """
 import logging
 import re
