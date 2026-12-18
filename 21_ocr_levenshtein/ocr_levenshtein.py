@@ -42,6 +42,20 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# OCR'ın sık karıştırdığı harf çiftleri (büyük harfleri de)
+OCR_CONFUSIONS = {
+    ("s", "ş"), ("g", "ğ"), ("i", "ı"), ("o", "ö"), ("u", "ü"), ("c", "ç"),
+    ("S", "Ş"), ("G", "Ğ"), ("I", "İ"), ("O", "Ö"), ("U", "Ü"), ("C", "Ç"),
+    ("0", "O"), ("1", "l"),
+}
+
+def sub_cost(x, y):
+    if x == y:
+        return 0
+    if (x, y) in OCR_CONFUSIONS or (y, x) in OCR_CONFUSIONS:
+        return 0.3       # OCR'ın sık hatası: ucuz
+    return 1
+
 def levenshtein(a, b):
     # dp[i][j]: a'nın ilk i harfini b'nin ilk j harfine çevirmek için gereken en az işlem
     dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
@@ -52,10 +66,10 @@ def levenshtein(a, b):
 
     for i in range(1, len(a) + 1):
         for j in range(1, len(b) + 1):
-            cost = 0 if a[i - 1] == b[j - 1] else 1
+            cost = sub_cost(a[i - 1], b[j - 1])
             dp[i][j] = min(dp[i - 1][j] + 1,         # silme
                            dp[i][j - 1] + 1,         # ekleme
-                           dp[i - 1][j - 1] + cost)  # değiştirme (harfler aynıysa bedava)
+                           dp[i - 1][j - 1] + cost)  # değiştirme (aynıysa 0, OCR karışıklığıysa 0.3)
     return dp[len(a)][len(b)]
 
 truth = TRUTH_PATH.read_text(encoding="utf-8")
