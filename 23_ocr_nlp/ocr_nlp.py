@@ -1,10 +1,6 @@
 """
 OCR + NLP ile anlam çıkarımı: etiketsiz bir resmi yazıda kurum adlarını ve adresleri bulur.
 
-Çalıştırma (proje kökünden):
-    python 23_ocr_nlp/ornek_yazi.py
-    python 18_belge_okuma/belge_oku.py data/ocr/yazi_temiz.png data/ocr/yazi_foto.jpg
-    python 23_ocr_nlp/ocr_nlp.py
 """
 import json
 import logging
