@@ -46,7 +46,7 @@ truth = (DATA_DIR / "belge_metin.txt").read_text(encoding="utf-8")
 for name in IMAGES:
     image = cv2.imread(str(DATA_DIR / name))
     if image is None:
-        logger.error("görüntü okunamadı: %s (önce ornek_belge.py çalıştır)", name)
+        logger.error("görüntü okunamadı: %s (data/ocr klasörü eksik)", name)
         sys.exit(1)
     rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
 

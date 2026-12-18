@@ -3,7 +3,6 @@ OCR + tablo tanıma: resimdeki tablonun çizgilerini bulur, hücreleri çıkarı
 her hücreyi ayrı OCR ile okur ve tabloyu CSV olarak kaydeder.
 
 Çalıştırma (proje kökünden):
-    python 25_ocr_tablo/ornek_tablo.py
     python 25_ocr_tablo/tablo_oku.py
 """
 import csv
@@ -84,7 +83,7 @@ def read_cell(gray, cell, margin=6):
 
 image = cv2.imread(str(TABLE_DIR / "tablo.png"))
 if image is None:
-    logger.error("tablo yok: %s (önce ornek_tablo.py çalıştır)", TABLE_DIR)
+    logger.error("tablo yok: %s (data/ocr/tablo klasörü eksik)", TABLE_DIR)
     sys.exit(1)
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 

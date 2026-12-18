@@ -104,7 +104,7 @@ def entity_set(result):
 
 truth_path = ROOT_DIR / TRUTH
 if not truth_path.exists():
-    logger.error("bulunamadı: %s (önce ornek_yazi.py çalıştır)", TRUTH)
+    logger.error("bulunamadı: %s (data/ocr/yazi_metin.txt eksik)", TRUTH)
     sys.exit(1)
 expected = entity_set(extract(truth_path.read_text(encoding="utf-8")))
 logger.info("doğru metinde %d varlık var", len(expected))

@@ -12,3 +12,8 @@ bus.jpg
 # OCR dil dosyaları (tur.traineddata ~18 MB, tesseract-ocr/tessdata deposundan indirilir)
 tessdata/
 */outputs/*.log
+
+# kişisel notlar ve staj belgeleri: yerelde kalır, depoya girmez
+DEVIR_NOTU.md
+Goruntu_Isleme_DL_Calisma_Plani.pdf
+Staj görev listesi.xlsx

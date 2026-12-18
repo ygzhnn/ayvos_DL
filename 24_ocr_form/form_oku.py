@@ -3,7 +3,6 @@ OCR ile form otomasyonu: fotoğrafı çekilmiş doldurulmuş formları boş şab
 her kutuyu ayrı okur, onay kutularını kontrol eder, tüm formları tek bir CSV tablosuna yazar.
 
 Çalıştırma (proje kökünden):
-    python 24_ocr_form/ornek_form.py
     python 24_ocr_form/form_oku.py
 """
 import csv
@@ -93,7 +92,7 @@ def is_checked(aligned, box):
 
 template = cv2.imread(str(FORM_DIR / "sablon.png"), cv2.IMREAD_GRAYSCALE)
 if template is None:
-    logger.error("şablon yok: %s (önce ornek_form.py çalıştır)", FORM_DIR)
+    logger.error("şablon yok: %s (data/ocr/form klasörü eksik)", FORM_DIR)
     sys.exit(1)
 boxes = json.loads((FORM_DIR / "sablon.json").read_text(encoding="utf-8"))
 with open(FORM_DIR / "form_dogru.csv", encoding="utf-8") as f:
